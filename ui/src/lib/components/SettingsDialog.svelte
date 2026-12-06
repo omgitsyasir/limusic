@@ -49,6 +49,7 @@
 	import ExperimentalBadge from '$lib/components/ExperimentalBadge.svelte';
 	import { KARAOKE_TIERS, tierMB } from '$lib/karaoke-tiers';
 	import ScrobbleSettings from '$lib/components/ScrobbleSettings.svelte';
+	import NavidromeSettings, { MEDIA_SERVERS_ICON } from '$lib/components/NavidromeSettings.svelte'; // navidrome:
 	import DevicesSettings from '$lib/components/DevicesSettings.svelte';
 	import {
 		updateState,
@@ -85,6 +86,7 @@
 		{ id: 'hotkeys', label: t('settings.tabs.hotkeys'), hint: t('settings.tabs.hotkeys_hint'), icon: KeyboardIcon },
 		{ id: 'discord', label: t('settings.tabs.discord'), hint: t('settings.tabs.discord_hint'), icon: DiscordIcon },
 		{ id: 'scrobbling', label: t('settings.tabs.scrobbling'), hint: t('settings.tabs.scrobbling_hint'), icon: LastFmIcon },
+		{ id: 'media_servers', label: t('settings.tabs.media_servers'), hint: t('settings.tabs.media_servers_hint'), icon: MEDIA_SERVERS_ICON }, // navidrome:
 		{ id: 'devices', label: t('settings.tabs.devices'), hint: t('settings.tabs.devices_hint'), icon: ComputerPhoneSyncIcon },
 		{ id: 'data', label: t('settings.tabs.data'), hint: t('settings.tabs.data_hint'), icon: Database02Icon },
 		{ id: 'about', label: t('settings.tabs.about'), hint: t('settings.tabs.about_hint'), icon: InformationCircleIcon }
@@ -972,6 +974,8 @@
 					<DiscordSettings {settings} />
 				{:else if loaded && tab === 'scrobbling'}
 					<ScrobbleSettings {settings} />
+				{:else if loaded && tab === 'media_servers'}<!-- navidrome: -->
+					<NavidromeSettings {settings} />
 				{:else if tab === 'devices'}
 					<DevicesSettings />
 				{:else if tab === 'themes'}

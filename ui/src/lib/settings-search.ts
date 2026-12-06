@@ -17,6 +17,7 @@ export type SettingsTab =
 	| 'hotkeys'
 	| 'discord'
 	| 'scrobbling'
+	| 'media_servers' // navidrome:
 	| 'devices'
 	| 'data'
 	| 'about';
@@ -43,6 +44,7 @@ const TABLE: [SettingsTab, K | null, Row[]][] = [
 	['hotkeys', null, [['settings.tabs.hotkeys', 'settings.tabs.hotkeys_hint']]],
 	['discord', null, [['settings.tabs.discord', 'settings.tabs.discord_hint']]],
 	['scrobbling', null, [['settings.tabs.scrobbling', 'settings.tabs.scrobbling_hint']]],
+	['media_servers', null, [['settings.tabs.media_servers', 'settings.tabs.media_servers_hint']]], // navidrome:
 	['devices', null, [['settings.tabs.devices', 'settings.tabs.devices_hint']]],
 	['data', null, [['settings.tabs.data', 'settings.tabs.data_hint']]],
 	['about', null, [['settings.tabs.about', 'settings.tabs.about_hint']]],
@@ -284,6 +286,37 @@ const TABLE: [SettingsTab, K | null, Row[]][] = [
 			['settings.scrobbling.section_edits', 'settings.scrobbling.edits_hint']
 		]
 	],
+
+	// navidrome:
+	[
+		'media_servers',
+		'navidrome.server_section',
+		[
+			['navidrome.url', 'navidrome.server_hint'],
+			['navidrome.username'],
+			['navidrome.password'],
+			['navidrome.test']
+		]
+	],
+	[
+		'media_servers',
+		'navidrome.matching_section',
+		[
+			['navidrome.enabled', 'navidrome.enabled_hint'],
+			['navidrome.match_mode', 'navidrome.match_mode_hint'],
+			['navidrome.tolerance', 'navidrome.tolerance_hint'],
+			['navidrome.multi', 'navidrome.multi_hint']
+		]
+	],
+	[
+		'media_servers',
+		'navidrome.playback_section',
+		[
+			['navidrome.scrobble', 'navidrome.scrobble_hint'],
+			['navidrome.show_badge', 'navidrome.show_badge_hint']
+		]
+	],
+	['media_servers', null, [['navidrome.links_section', 'navidrome.links_hint']]],
 
 	['data', 'settings.sections.network', [['settings.general.proxy', 'settings.general.proxy_hint']]],
 	[

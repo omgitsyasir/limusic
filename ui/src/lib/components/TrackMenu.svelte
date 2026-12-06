@@ -60,6 +60,7 @@
 	import { lt } from '$lib/lt.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { invalidateCachedPrefix } from '$lib/pagecache';
+	import NavidromeMenuItem from './NavidromeMenuItem.svelte'; // navidrome:
 
 	let {
 		song,
@@ -401,6 +402,7 @@
 				<HugeiconsIcon icon={PencilEdit02Icon} class="h-4 w-4" /> {t('player.edit_scrobble')}
 			</button>
 		{/if}
+		<NavidromeMenuItem {song} {run} /><!-- navidrome: -->
 		{#if linksOnly}
 			<button
 				class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent/10"
