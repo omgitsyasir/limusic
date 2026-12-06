@@ -36,6 +36,7 @@ mod nativevideo;
 #[cfg(windows)]
 #[path = "nativevideo_windows.rs"]
 mod nativevideo;
+mod navidrome; // navidrome:
 mod notify;
 mod orchestrator;
 mod potoken;
@@ -1763,6 +1764,15 @@ pub fn run() {
             commands::diagnostics_summary,
             commands::save_diagnostics,
             commands::log_ui,
+            // navidrome:
+            navidrome::navidrome_status,
+            navidrome::navidrome_save_credentials,
+            navidrome::navidrome_test_connection,
+            navidrome::navidrome_search_candidates,
+            navidrome::navidrome_set_link,
+            navidrome::navidrome_clear_link,
+            navidrome::navidrome_get_link,
+            navidrome::navidrome_list_links,
         ]))
         .on_window_event(|window, event| {
             // Windows/Linux do not tell the page about minimize/restore.

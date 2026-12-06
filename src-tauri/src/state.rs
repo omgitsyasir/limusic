@@ -1496,6 +1496,10 @@ impl AppState {
                 ResolveError::LocalMissing(path.to_owned())
             });
         }
+        // navidrome: the user's own server instead of YouTube; `None` on any failure.
+        if let Some(d) = crate::navidrome::resolve_override(self, video_id, duration_secs).await {
+            return Ok(d);
+        }
         // Callers asking for the same id at once take turns, and every turn after the first finds
         // the first one's URL in the cache just below instead of asking YouTube again.
         let turn = resolve_turn(&self.resolving, video_id);
@@ -3656,6 +3660,7 @@ impl AppState {
             "isEpisode": item.is_episode,
             // A broadcast on air: no length, nothing to seek, a Live badge for the bar (#424).
             "live": live,
+            "source": crate::navidrome::source_json(&item.video_id, stream_client), // navidrome:
         })
     }
 
@@ -3880,6 +3885,8 @@ impl AppState {
             crate::notify::track_changed(&self.app, &item.title, &item.artists, even_focused);
         }
         self.lastfm.set_track(item);
+        // navidrome:
+        crate::navidrome::on_track(&self.db, &item.video_id);
         // New track ⇒ let the next position tick through immediately instead of waiting out the
         // ~1s throttle, so a restored seek position (and the play-state self-heal) lands at once.
         self.last_media_push.store(0, Ordering::Relaxed);
@@ -4962,6 +4969,7 @@ impl AppState {
                 d.set_position(pos, speed);
             }
             self.lastfm.set_position(pos);
+            crate::navidrome::on_position(&self.db, pos); // navidrome:
         }
     }
 

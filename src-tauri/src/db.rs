@@ -275,6 +275,8 @@ impl Db {
             );
             "#,
         )?;
+        // navidrome:
+        crate::navidrome::ensure_schema(&conn);
         // Migrate pre-Phase-4 DBs that predate the loudness_db column. Errors ("duplicate column")
         // on fresh DBs are expected and ignored — the cache is disposable anyway.
         let _ = conn.execute("ALTER TABLE stream_url_cache ADD COLUMN loudness_db REAL", []);

@@ -296,7 +296,7 @@ pub async fn get_queue(state: St<'_>) -> Result<serde_json::Value, String> {
 /// `visitor_data`) and internal blobs (`queue_json`, `queue_index`, `queue_position`) never cross
 /// into the webview: they'd otherwise ship the login credential to the renderer on every open, and
 /// the webview can't overwrite them either.
-pub(crate) const UI_SETTINGS: [&str; 34] = [
+pub(crate) const UI_SETTINGS: [&str; 42] = [
     "volume",
     "proxy",
     "quality",
@@ -331,6 +331,15 @@ pub(crate) const UI_SETTINGS: [&str; 34] = [
     "crossfade",
     "crossfade_secs",
     "locale",
+    // navidrome: never `navidrome_password`.
+    "navidrome_enabled",
+    "navidrome_url",
+    "navidrome_username",
+    "navidrome_match_mode",
+    "navidrome_duration_tolerance_sec",
+    "navidrome_multi_match_behavior",
+    "navidrome_scrobble",
+    "navidrome_show_badge",
 ];
 
 /// Resolve the music video for `video_id` and hand back a `limusicvideo://` URL the player view
